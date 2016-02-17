@@ -1,11 +1,11 @@
-# Web —— 全新的Router分发机制
+# Router分发机制（Router）
 
-**Web部分索引**
+**Web**部分索引
 
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
+* [Web分发机制（Router）](Web_Router)
+* [可定制的控制器（Controller/Action）](Web_Controller_Action)
+* [Renderer和Context（Render）](Web_Render)
+* [Html构造器（Html）](Web_Html)
 
 [TOC]
 
@@ -661,9 +661,3 @@ $router->setNode('kephp_doc', [
 
 ---------------------------------------------------------
 
-**Web部分索引**
-
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)

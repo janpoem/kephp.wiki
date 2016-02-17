@@ -1,5 +1,13 @@
 # 全局常量说明
 
+**App**部分索引
+
+* [启动引导流程（Bootstrap）](App_Bootstrap)
+* [应用程序配置（Config）](App_Config)
+* [全局常量说明（Constants）](Base_Constant)
+
+---------------------------------------------------------
+
 大部分的全局常量，集中在Base.php、App.php、Uri.php这几个文件中。
 
 ## Base.php部分
@@ -169,3 +177,4 @@ App部分的全局常量，也声明在了refs.php文件中，方便各种IDE生
 
 **KE_PROTOCOL_VER** 当前php的protocol version，一般为http/1.1
 
+---------------------------------------------------------

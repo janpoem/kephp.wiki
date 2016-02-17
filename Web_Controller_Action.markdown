@@ -1,17 +1,15 @@
-# 超超超超高级可定制化的控制器 —— 动作
+# 可定制的控制器（Controller/Action）
 
-**Web部分索引**
+**Web**部分索引
 
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-
-[TOC]
+* [Web分发机制（Router）](Web_Router)
+* [可定制的控制器（Controller/Action）](Web_Controller_Action)
+* [Renderer和Context（Render）](Web_Render)
+* [Html构造器（Html）](Web_Html)
 
 ---------------------------------------------------------
 
-控制器我已经实现得麻木了。实现了无数多个版本，无数多种模式。所以这次我提供了一个可完全由开发者自行高阶定制的控制器，当然kephp有一套默认的行为模式，但完全推荐开发者进行重构。
+kephp提供了一个可完全由开发者自行高阶定制的控制器，当然kephp有一套默认的行为模式，但完全推荐开发者进行重载。
 
 ## 命名
 
@@ -29,7 +27,7 @@
 
 ### 第三次你说了算
 
-命名风格并不是一成不变的，但是也不能乱变，所以，我提供一个统一的定制的入口，即Web类。
+命名风格并不是一成不变的，但是也不能乱变，所以，我们提供一个统一的定制的入口，即Web类。
 
 要对命名风格进行改变，可以实现自己的Web类（当然，你必须继承自Web）：
 
@@ -64,6 +62,12 @@ class MyWeb extends Ke\Web\Web {
 	}
 }
 
+```
+
+当然，你需要在`public/index.php`中，创建你自己定义的`Web`类的实例：
+
+```php
+$web = new MyWeb();
 ```
 
 上述的两个接口，决定了整个应用程序是对controller和action进行命名的。当然自己实现一个Web的好处并不止于控制命名了，后面会具体介绍，这里点到即止，不然篇幅太长。
@@ -371,10 +375,3 @@ newUri会基于Uri对象的数据，克隆出一个新的Uri实例。包括Http:
 并且，Uri完全支持外链，比如：`$this->web->uri('http://www.163.com/')`，实际上他自己掌控着，判断当前Uri的数据，是否是一个本机数据，如果是本机数据，则不会输出Authrity部分的信息（scheme host port user password），而仅输出path、querystring、fragment。
 
 ---------------------------------------------------------
-
-**Web部分索引**
-
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)

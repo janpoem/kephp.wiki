@@ -1,40 +1,48 @@
-# 彻底重构的Web输出和WebContext
+# Renderer和Context（Render）
 
-**Web部分索引**
+**Web**部分索引
 
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-
-[TOC]
+* [Web分发机制（Router）](Web_Router)
+* [可定制的控制器（Controller/Action）](Web_Controller_Action)
+* [Renderer和Context（Render）](Web_Render)
+* [Html构造器（Html）](Web_Html)
 
 ---------------------------------------------------------
 
-渲染部分，是这次重构最花精力，也最花心思的部分，渲染输出部分，涉及到输出控制的粒度，PHP作为网页开发方面的强势语言，其动态特性，良好的调试性，更注定应该在Web输出部分下大力气。
-
-## Renderer基本结构
+## Renderer类的基本结构
 
 ```php
 <?php
 
-abstract class Ke\Web\Render\Renderer {} // 这是一个抽象类，
+namespace Ke\Web\Render;
+
+abstract class Renderer
+{
+}
 
 // 视图输出
 // 对应的就是$controller->view()
-class Ke\Web\Render\View extends Ke\Web\Render\Renderer {} 
+class View extends Renderer 
+{
+}
 
 // 文本输出
 // 对应的就是$controller->text()、$controller->json()、$controller->status()
-class Ke\Web\Render\Text extends Ke\Web\Render\Renderer {} 
+class Text extends Renderer 
+{
+} 
 
 // http header跳转输出
 // 对应的就是$controller->redirect()
-class Ke\Web\Render\Redirection extends Ke\Web\Render\Renderer {} 
+class Redirection extends Renderer 
+{
+} 
 
 // Web部分的错误异常输出
 // 所有抛出异常错误、或者触发了php错误，都会放弃已有的Renderer，而统一转用Error来进行渲染输出
-class Ke\Web\Render\Error extends Ke\Web\Render\Renderer {} 
+class Error extends Renderer 
+{
+} 
 
 ```
 
@@ -296,14 +304,5 @@ protected function onError($error, Renderer $renderer)
 
 ```
 
-
 ---------------------------------------------------------
 
-**Web部分索引**
-
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-
-[TOC]

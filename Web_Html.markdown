@@ -1,64 +1,15 @@
-# Html构造器 —— 慢慢的告别Html标签吧
+# Html构造器（Html）
 
-**Web部分索引**
+**Web**部分索引
 
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-
-[TOC]
+* [Web分发机制（Router）](Web_Router)
+* [可定制的控制器（Controller/Action）](Web_Controller_Action)
+* [Renderer和Context（Render）](Web_Render)
+* [Html构造器（Html）](Web_Html)
 
 ---------------------------------------------------------
 
-其实决定做标签构造器，源自2014年AgiMVC最后一个版本更新的时候，那时候正在对市面的CSS框架做调研，当时主要的调研目标是Bootstrap、UIKit、Semantic-UI，其实我是更看好Semantic-UI的，只是当时Semantic-UI逼近1.0发布，顾虑他的稳定性，所以暂时排除了，剩下的就是在Bootstrap和UIKit两者之间。
-
-起初引入这些CSS框架，并没有打算做相关的标签生成器，可是两个CSS框架都分别投入实际生产环境时，发现他们两各自有自己的一些根深蒂固的问题，尤其是Bootstrap。后来UiKit在后期的版本渐渐优化了，到最后才终于尘埃落定——在Semantic-UI没发布稳定版本前，先临时用着UIKit。
-
-然而这也是后来的事情了，过程是很痛苦的，一会切换Bootstrap，一会切换UIKit，让我的Html代码异常肥大（本来这些CSS框架的标签就异常肥大，尤其是Bootstrap）。由此就萌生了开发一个标签构造器，我管你Bootstrap还是UiKit，老子都给你兼容了。
-
-呃，想法很好，但是为此付出的代价实在不少，并不止于实现，而是在于标签构造器运行性能，以及class selector和tag selector的运行性能的问题，其实这个已经是鸡蛋里面挑骨头的事情了，只是我有这个奇怪的癖好，所以做了一个版本，推翻，再来，做了一个版本，推翻再来。所以直到AgiMVC最后一个HTMLBuilder出炉的时候，CSS框架兼容的问题，已经彻底解决了，剩下的只是实现的性能问题。
-
-而且吧，当时还有一个根深蒂固的问题，解决的不好，即，不同CSS类库之间，使用不同的标签结构，和不同的CSS Class的组合，而那个版本所实现的配置方式，是基于数组的，比如：
-
-```php
-public $paginationOptions = array(
-    'baseUri'       => null,
-    'pageParam'     => 'page',
-    'count'         => 7, # 定义分页的link的数量
-    'isForward'     => true, # 是否有导向按钮 定义是否出现上一页、下一页
-    'isPolar'       => true, # 是否有两极按钮 定义是否出现第一页、最后一页
-    'jsJump'        => true,
-    'item'          => '%s',
-    'prev'          => null,
-    'next'          => null,
-    'omission'      => '...',
-    'classWrap'     => 'pagination-box',
-    'classUl'       => 'pagination-list uk-pagination',
-    'classItem'     => 'pagination-item',
-    'classActive'   => 'uk-active',
-    'classDisable'  => 'uk-disable',
-    'classPrev'     => 'pagination-item pagination-prev pagination-forward',
-    'classNext'     => 'pagination-item pagination-next pagination-forward',
-    'classOmission' => 'pagination-item pagination-omission',
-    'classSelect'   => 'pagination-item pagination-select-wrap uk-form',
-);
-```
-
-这个继承起来，实在是太不优雅了，因为要整个数组全部重新定义，如果我希望局部某个特性定义，就得自己写array_merge。
-
-除了这个问题之外，还存在以下的问题：
-
-1. 属性命名没有规律，随意性太强，今天定义完，明天就忘了，事后还得翻代码，看看他是用在什么地方的，关联到什么地方。
-2. 没有做标签selector，而是靠重载方法来实现标签切换的，成本还是比较高的，判断属性和执行一次方法，猪也看出来了。
-
-为什么那么执意这些执行时的性能上的细节呢，因为毕竟标签的构建，是涉及较高的使用量的，过去写一个标签组，在php层面，仅仅只是渲染文本输出而已。可是你将标签构造写成了可执行的函数，那所需要的执行时间，定然比渲染文本输出要多。
-
-当然，事实上，这次重做kephp，通过Web的接口、以及CacheModelTrait，已经能很好的将页面输出内容变为一个ViewCache，已经可以不再顾虑标签构造上的性能损耗了。因为除了ViewCache以外，我可以控制更细的粒度就是ComponentCache，我并不需要将整个视图缓存，只要将耗时的局部缓存就好了。
-
-目前HTML构造器已经达到70%的可用度了，包括如：[DocMen API手册](http://kephp.herokuapp.com/doc/)就是基本上通过这个方式构造出来的。结果还是满意的。
-
-我看过一下国外的开源类库，他们会使用面向对象的 特性来构建标签，我经过再三思量，放弃了这种方式，呃，太低能了。不过这种方式我会用来实现一个很重要的特性，暂时先不公布了。
+`Ke\Web\Html`目前的完成度为70%，但不影响正常的使用。
 
 ## 基本用法
 
@@ -516,12 +467,3 @@ print $html->paginate($users->getPagination()); // 很简单，不过这里的�
 html构造器到此为止。
 
 ---------------------------------------------------------
-
-**Web部分索引**
-
-* [全新的Router分发机制](Web_Router)
-* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-* [彻底重构的Web输出和WebContext](Web_Render)
-* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-
-[TOC]

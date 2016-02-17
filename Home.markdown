@@ -1,22 +1,40 @@
 # Kephp 使用手册
 
-[Kephp API 手册](http://kephp.herokuapp.com/doc/)
-
 **手册目录**
 
-* [项目配置](App_Config)
-* [Web部分](Web_Index)
-	* [全新的Router分发机制](Web_Router)
-	* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-	* [彻底重构的Web输出和WebContext](Web_Render)
-	* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-* [Cli部分](Cli)
-* [Adm部分](Adm)
-* [全局常量说明](Base_Constant)
+* [API 手册](http://kephp.herokuapp.com/)
+* **App** - 应用程序
+	* [启动引导流程（Bootstrap）](App_Bootstrap)
+	* [应用程序配置（Config）](App_Config)
+	* [全局常量说明（Constants）](Base_Constant)
+* **Web** - 网站应用程序
+	* [Web分发机制（Router）](Web_Router)
+	* [可定制的控制器（Controller/Action）](Web_Controller_Action)
+	* [Renderer和Context（Render）](Web_Render)
+	* [Html构造器（Html）](Web_Html)
+* **Cli** - 脚本命令行应用
+* **Adm** - 动态数据模型
+* **Utils** - 辅助工具库
 
 ---------------------------------------------------------
 
 因为已经内建了DocMen自动API生成工具，所以本文档着重描述非API范畴的东西。
+
+## 代码源说明
+
+中国，使用`https://git.oschina.net/kephp/kephp.git`
+
+国外，使用`https://github.com/janpoem/kephp.git`
+
+我们的代码会优先发布在[git@oschina](http://git.oschina.net/kephp/kephp)，而后会mirror到github。
+
+我们会实时的同步两边的Wiki的文档：
+
+https://git.oschina.net/kephp/kephp/wikis
+
+https://github.com/janpoem/kephp/wiki
+
+开发者需要fork的，最好基于oschina的源进行fork，避免pull request时的版本冲突。
 
 ## 基本约定
 
@@ -48,52 +66,53 @@
 git clone https://git.oschina.net/kephp/kephp.git
 ```
 
-将本项目的目录添加进系统目录中（暂时只添加了windows的批处理命令）。
+将kephp目录添加进系统环境变量中。
 
-执行：
+* Windows用户，请参考：[How to set the path and environment variables in Windows](http://www.computerhope.com/issues/ch000549.htm)
+* Mac用户，请参考：[Environment variables in Mac OS X](http://stackoverflow.com/questions/603785/environment-variables-in-mac-os-x)
+* Ubuntu，请参考：[Setting global environment variable for everyone](http://askubuntu.com/questions/261760/setting-global-environment-variable-for-everyone)
+* CentOS，请参考：[Environment Variables](http://centoshowtos.org/environment-variables/)
+
+而后，执行：
 
 ```bash
 kephp new_app myapp
 ```
 
-默认添加的项目，命名空间是基于项目名称的，如上述的`myapp`，生成的命名空间为：`Myapp`。
+新创建的项目，项目的命名空间会根据你的项目名称生成，如上述的`myapp`，生成的命名空间为：`Myapp`。
 
-你可通过以下方式指定命名空间：
+你可通过以下方式指定具体的命名空间：
 
 ```bash
 kephp new_app myapp -n=MyApp
 ```
 
+## 初始项目的基本结构
+
 进入这个目录。
 
 ```bash
 cd myapp
+ls
 ```
 
-## 项目结构说明
+初始项目的基本结构，如下：
 
-至此，日常开发就可以开始了。
+```
+config/        // 项目的配置文件目录
+public/        // 网站访问的公共目录，也是网站的根目录
+src/           // 源代码目录
+.gitignore     // git的忽略文件，如果你使用的不是git，该文件可以删除
+.htaccess      // Apache的目录配置文件，如果你使用nginx，可以忽略该文件
+bootstrap.php  // 项目启动的引导文件，public/index.php和ke.php都引用这个文件。
+ke.php         // 脚本命令的启动文件
+```
 
-项目的根目录，结构如下：
+至此，已可以开始编程的工作，但在此之前我们仍推荐你继续阅读：
 
-* config/ - 项目的配置文件目录
-* public/ - 网站访问的公共目录，也是网站的根目录
-* src/ - 源代码目录
-* .gitignore - git的忽略文件，如果你不是使用git，请删除他。
-* .htaccess - apache目录配置文件
-* bootstrap.php - 项目的引导文件
-* ke.php - 此项目的脚本执行的入口文件
-
-**手册目录**
-
-* [项目配置](App_Config)
-* [Web部分](Web_Index)
-	* [全新的Router分发机制](Web_Router)
-	* [超超超超高级可定制化的控制器 —— 动作](Web_Controller_Action)
-	* [彻底重构的Web输出和WebContext](Web_Render)
-	* [Html构造器 —— 慢慢的告别Html标签吧](Web_Html)
-* [Cli部分](Cli)
-* [Adm部分](Adm)
-* [全局常量说明](Base_Constant)
+* **App** - 应用程序
+	* [启动引导流程（Bootstrap）](App_Bootstrap)
+	* [应用程序配置（Config）](App_Config)
 
 ---------------------------------------------------------
+
